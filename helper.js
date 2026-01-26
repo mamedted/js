@@ -19,6 +19,47 @@ function sanitize(a) {
     .join(" ");
 }
 
+export async function sendText(url, a) {
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: a
+    });
+
+    if (!res.ok) {
+      throw new Error(`status: ${res.status}`);
+    }
+
+    const data = await res.json();
+    return { success: true, data };
+  } catch (err) {
+    console.log("Fetch error:", err);
+    return { success: false, error: err.message };
+  }
+}
+
+export async function sendFile(url, a) {
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      credentials: "include",
+      body: a
+    });
+
+    if (!res.ok) {
+      throw new Error(`status: ${res.status}`);
+    }
+
+    const data = await res.json();
+    return { success: true, data };
+  } catch (err) {
+    console.log("Fetch error:", err);
+    return { success: false, error: err.message };
+  }
+}
+
 function hasCapitalLetter(a) {
   return /[A-Z]/.test(a);
 }
